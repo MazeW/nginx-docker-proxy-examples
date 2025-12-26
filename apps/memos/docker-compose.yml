@@ -1,0 +1,25 @@
+services:
+  memos:
+    container_name: memos
+    image: neosmemo/memos:stable
+    depends_on:
+      - nginx-proxy
+    environment:
+      - VIRTUAL_HOST=${MEMOS_VIRTUAL_HOST}
+      - LETSENCRYPT_HOST=${MEMOS_LETSENCRYPT_HOST}
+      - VIRTUAL_PORT=5230
+      - MEMOS_MODE=prod
+      - MEMOS_ADDR=0.0.0.0
+      - MEMOS_PORT=5230
+      - MEMOS_DATA=/var/opt/memos
+    volumes:
+      - ./memos:/var/opt/memos
+    expose:
+      - "5230"
+    restart: unless-stopped
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true

@@ -1,0 +1,20 @@
+services:
+  aonsoku:
+    container_name: aonsoku
+    image: ghcr.io/victoralvesf/aonsoku:latest
+    depends_on:
+      - nginx-proxy
+    environment:
+      - VIRTUAL_HOST=${AONSOKU_VIRTUAL_HOST}
+      - LETSENCRYPT_HOST=${AONSOKU_LETSENCRYPT_HOST}
+      - PORT=8080
+      - VIRTUAL_PORT=8080
+    expose:
+      - "8080"
+    restart: unless-stopped
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true
